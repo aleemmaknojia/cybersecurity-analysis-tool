@@ -1,29 +1,27 @@
-# Firewall Configuration Detector
+# Log Analysis Utility
 
-A cross-platform Python utility designed to inspect and report the current status and active profiles of local operating system firewalls.
+A lightweight, zero-dependency Python tool for parsing, analyzing, and summarizing web access logs (Nginx, Apache) and application event/system logs.
 
 ## Features
 
-- **Cross-Platform Compatibility**: Automatically detects the underlying OS (Windows, macOS, or Linux).
-- **Windows Support**: Queries Windows Defender Firewall profiles (Domain, Private, Public) and default inbound/outbound actions using PowerShell CIM cmdlets.
-- **macOS Support**: Audits both the Application Firewall (`socketfilterfw`) and the native Packet Filter (`pfctl`).
-- **Linux Support**: Sequentially inspects `ufw`, `nftables`, and `iptables` to discover the active filtering framework.
+- **Auto-Format Detection**: Distinguishes automatically between web access logs and generic application error logs.
+- **Traffic Analysis**: Summarizes request volumes, top IP addresses, popular endpoints, and total bandwidth consumed.
+- **HTTP Status Tracking**: Breaks down response codes (200 OK, 404 Not Found, 500 Server Errors, etc.).
+- **Security & Error Highlights**: Extracts log error levels (`ERROR`, `CRITICAL`, `FATAL`) and extracts line-by-line error previews.
+- **Flexible Output**: Supports clean human-readable terminal summaries as well as JSON output for downstream processing.
 
 ---
 
 ## Requirements
 
-- **Python**: Version 3.6 or higher.
-- **Permissions**: Administrator or `sudo` privileges (recommended) to allow full inspection of security policies.
+- **Python**: 3.6+
+- No external library dependencies required (built using standard library modules).
 
 ---
 
-## Execution
+## Usage
 
-### 1. Linux / macOS
-
-Give execution permissions and run with elevated privileges to view full rule tables:
+### Basic Analysis (Terminal Summary)
 
 ```bash
-chmod +x detect_firewall.py
-sudo python3 detect_firewall.py
+python log_analyzer.py /path/to/access.log
