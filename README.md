@@ -1,27 +1,29 @@
-# Log Analysis Utility
+# Local Security Audit Utility
 
-A lightweight, zero-dependency Python tool for parsing, analyzing, and summarizing web access logs (Nginx, Apache) and application event/system logs.
+A defensive Python script for auditing local system configurations, checking open listening network sockets, inspecting sensitive file permissions, and verifying dependency auditing capabilities.
 
 ## Features
 
-- **Auto-Format Detection**: Distinguishes automatically between web access logs and generic application error logs.
-- **Traffic Analysis**: Summarizes request volumes, top IP addresses, popular endpoints, and total bandwidth consumed.
-- **HTTP Status Tracking**: Breaks down response codes (200 OK, 404 Not Found, 500 Server Errors, etc.).
-- **Security & Error Highlights**: Extracts log error levels (`ERROR`, `CRITICAL`, `FATAL`) and extracts line-by-line error previews.
-- **Flexible Output**: Supports clean human-readable terminal summaries as well as JSON output for downstream processing.
+- **Port & Service Inspection**: Queries locally active network listeners (`ss` / `netstat`) to detect bound ports and running services.
+- **Permission Auditing**: Checks Unix/Linux permissions on critical system configuration files (`/etc/shadow`, `/etc/passwd`, `/etc/sudoers`).
+- **Dependency Audit Integration**: Checks for local vulnerability scanners like `pip-audit` to detect known CVEs in Python packages.
 
 ---
 
 ## Requirements
 
-- **Python**: 3.6+
-- No external library dependencies required (built using standard library modules).
+- **Python**: 3.6 or higher.
+- **Permissions**: Standard user privileges for basic output; `root`/`Administrator` privileges for inspecting privileged process ports and system files.
 
 ---
 
 ## Usage
 
-### Basic Analysis (Terminal Summary)
+Run the script directly via terminal or command prompt:
 
 ```bash
-python log_analyzer.py /path/to/access.log
+# Basic run
+python3 local_security_audit.py
+
+# Run with elevated privileges for full file permission and socket visibility
+sudo python3 local_security_audit.py
